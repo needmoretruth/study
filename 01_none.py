@@ -1,5 +1,7 @@
-while true:
-    a = 0
-    sleep(0.1)
+import time
+
+a = 0
+while True:
+    time.sleep(a)
     print("Hello World!", a)
     a += 1

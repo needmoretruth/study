@@ -1,10 +1,14 @@
-# i made this gemini sorry but i want i made menu future but now i am super noob i fix some this
+# i made this gemini sorry but i will make this menu myself someday but now i am super noob and i use ai code fix like this because ai code is not perfect
+# other projects(like 01,02 py) is only my code
+# i use ai for code and i mark the project name like 01_ai_test.py but no ai only my code is 01_test.py
+# ai is good but i think not good for study
 import os
 import sys
 
 
 def run_menu():
-    all_files = os.listdir("./")
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    all_files = os.listdir(BASE_DIR)
     current_file = os.path.basename(__file__)
 
     study_files = [f for f in all_files if f.endswith(".py") and f != current_file]
@@ -28,8 +32,9 @@ def run_menu():
             idx = int(choice) - 1
             if 0 <= idx < len(study_files):
                 selected_file = study_files[idx]
+                file_path = os.path.join(BASE_DIR, selected_file)
                 print(f"\n>>> run: {selected_file}")
-                os.system(f'"{sys.executable}" {selected_file}')
+                os.system(f'"{sys.executable}" "{file_path}"')
             else:
                 print("this is not our project")
         else:
